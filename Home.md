@@ -1,16 +1,17 @@
 # Welcome to Bob Styles Documentation
 
-Bob Styles is a comprehensive CSS utility library with intelligent font management, automatic fallback systems, and pre-built components designed for modern web development.
+Bob Styles is a revolutionary CSS framework with AI-powered typography, component-first architecture, and performance optimization for modern web development.
 
 ## 🎯 What is Bob Styles?
 
 Bob Styles provides:
 
-- **Smart Font System**: 4 curated font categories (UI, E-commerce, Blog, Code) with automatic Google Fonts integration
-- **Intelligent Fallbacks**: JavaScript-powered font detection ensures your content always looks great
-- **Component Library**: Pre-built, customizable UI components
-- **Utility Classes**: Tailwind-inspired utilities for rapid development
-- **Zero Configuration**: Works out of the box with sensible defaults
+- **AI-Powered Typography**: Fluid typography system with intelligent scaling
+- **Component System**: Advanced component architecture with CSS custom properties
+- **Performance Optimization**: Built-in optimization tools and analysis
+- **Smart Font System**: 4 curated font categories with automatic Google Fonts integration
+- **Utility Classes**: Comprehensive utility system for rapid development
+- **Build Optimization**: Automated CSS optimization and analysis tools
 
 ## 🚀 Quick Start
 
@@ -18,159 +19,80 @@ Bob Styles provides:
 npm install bob-styles
 ```
 
-```html
-<link rel="stylesheet" href="node_modules/bob-styles/dist/index.css" />
-<script src="node_modules/bob-styles/dist/js/font-detection.js"></script>
+```scss
+@import "bob-styles/src/index.scss";
 ```
 
 ```html
 <body class="ui-font">
-  <h1 class="font-heading">Your App Title</h1>
-  <p class="font-body">Your content here</p>
+  <h1 class="font-heading">Welcome to Bob Styles</h1>
+  <p class="font-body">Modern CSS framework for the future</p>
 </body>
 ```
 
-## 📚 Documentation Overview
+## 📚 Documentation Structure
 
-### Getting Started
-
-- **[Installation](Installation)** - Setup guide for various environments
+- **[Installation](Installation)** - Setup and configuration
+- **[Utility Classes](Utility-Classes)** - Complete utility reference
+- **[Components](Components)** - Pre-built component library
+- **[Font System](Font-System)** - Typography and font management
+- **[Fluid Typography](Fluid-Typography)** - Advanced typography system
+- **[Performance Optimization](Performance-Optimization)** - Build optimization tools
+- **[API Reference](API-Reference)** - Complete API documentation
 - **[Examples](Examples)** - Real-world usage examples
+- **[Advanced Usage](Advanced-Usage)** - Advanced techniques and customization
+- **[Build System](Build-System)** - Build tools and workflow
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
-### Core Features
+## 🔥 Key Features
 
-- **[Font System](Font-System)** - Understanding the font categories and fallback system
-- **[Components](Components)** - Pre-built UI components
-- **[Utility Classes](Utility-Classes)** - Complete utility class reference
+### Revolutionary Typography
+- Fluid typography with clamp() functions
+- Automatic font loading and fallback detection
+- 4 specialized font categories (UI, E-commerce, Blog, Code)
 
-### Advanced
+### Component Architecture
+- CSS custom properties automation
+- Modular component system
+- Theme-aware components
 
-- **[API Reference](API-Reference)** - JavaScript API documentation
-- **[Advanced Usage](Advanced-Usage)** - Custom configurations and SCSS usage
+### Performance First
+- Automated CSS optimization
+- Build analysis tools
+- Performance monitoring
 
-## 🎨 Font Categories at a Glance
+### Developer Experience
+- Zero configuration setup
+- Comprehensive utility classes
+- SCSS-based architecture
 
-| Category       | Primary Font | Best For                     | Fallbacks                        |
-| -------------- | ------------ | ---------------------------- | -------------------------------- |
-| **UI**         | Inter        | Web apps, dashboards         | Roboto → Poppins                 |
-| **E-commerce** | Montserrat   | Online stores, product pages | Lato → Nunito                    |
-| **Blog**       | Merriweather | Articles, content sites      | Lora → Crimson Text              |
-| **Code**       | Fira Code    | Documentation, code blocks   | JetBrains Mono → Source Code Pro |
+## 🎨 Version 2.0 Highlights
 
-## 💡 Key Features
+- **Fluid Typography System**: Responsive typography that scales perfectly
+- **Component System**: Advanced component architecture
+- **Performance Tools**: Built-in optimization and analysis
+- **Enhanced Build Process**: Automated optimization pipeline
+- **CSS Custom Properties**: Automated variable generation
 
-### Automatic Font Loading
+## 🛠️ Build Commands
 
-No need to manually import Google Fonts - Bob Styles handles it automatically:
-
-```html
-<!-- Just include Bob Styles -->
-<link rel="stylesheet" href="bob-styles/dist/index.css" />
-<!-- Google Fonts are automatically loaded! -->
-```
-
-### Intelligent Fallbacks
-
-If a font fails to load, the system automatically switches to the next available font:
-
-```css
-/* Automatically generated font stack */
-.ui-font {
-  font-family: "Inter", "Roboto", "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-}
-```
-
-### JavaScript Detection
-
-Real-time font loading status with automatic fallback switching:
-
-```javascript
-// Automatically detects which fonts loaded successfully
-// Applies fallbacks seamlessly
-```
-
-## 🛠️ Use Cases
-
-### Web Application
-
-```html
-<body class="ui-font">
-  <header class="head">
-    <div class="headerleft">
-      <h1 class="font-heading">Dashboard</h1>
-    </div>
-  </header>
-</body>
-```
-
-### E-commerce Site
-
-```html
-<body class="ecommerce-font">
-  <div class="product-card">
-    <h2 class="font-heading">Product Name</h2>
-    <p class="font-price">$29.99</p>
-    <button class="font-button">Add to Cart</button>
-  </div>
-</body>
-```
-
-### Blog
-
-```html
-<article class="blog-font">
-  <h1 class="blog-primary-font">Article Title</h1>
-  <p class="blog-secondary-font">Article content...</p>
-</article>
-```
-
-### Documentation
-
-```html
-<pre class="code-primary-font">
-  <code>console.log('Hello World');</code>
-</pre>
+```bash
+npm run build        # Full build with optimization
+npm run dev          # Development build with watch
+npm run optimize     # Run optimization analysis
+npm run demo         # Start demo server
 ```
 
 ## 📦 What's Included
 
-```
-bob-styles/
-├── dist/
-│   ├── index.css           # Main stylesheet (minified)
-│   ├── index.css.map       # Source map
-│   └── js/
-│       └── font-detection.js  # Font loading detection
-└── src/
-    ├── components/         # Component source files
-    ├── fonts/             # Font system configuration
-    └── index.scss         # Main SCSS entry point
-```
-
-## 🌟 Why Bob Styles?
-
-1. **Production Ready**: Tested and optimized for real-world use
-2. **Developer Friendly**: Clear documentation and intuitive class names
-3. **Performance Focused**: Compressed CSS and optimized font loading
-4. **Flexible**: Works with vanilla HTML, React, Vue, Angular, etc.
-5. **Maintained**: Regular updates and bug fixes
-
-## 🤝 Contributing
-
-We welcome contributions! See our [Contributing Guidelines](https://github.com/fathriAbanoub/utility-styles/blob/main/CONTRIBUTING.md).
-
-## 📝 License
-
-MIT © [Bob Ayad](https://github.com/fathriAbanoub)
-
-## 🔗 Links
-
-- [GitHub Repository](https://github.com/fathriAbanoub/utility-styles)
-- [npm Package](https://www.npmjs.com/package/bob-styles)
-- [Report Issues](https://github.com/fathriAbanoub/utility-styles/issues)
-- [Changelog](https://github.com/fathriAbanoub/utility-styles/releases)
+- **Core Utilities**: Layout, spacing, typography, colors
+- **Component Library**: Headers, navigation, forms, buttons
+- **Font Management**: Automatic Google Fonts integration
+- **Build Tools**: Optimization and analysis scripts
+- **Demo Files**: Complete examples and showcases
 
 ---
 
-**Ready to get started?** Head over to the [Installation Guide](Installation) →
+**Version**: 2.0.0  
+**License**: MIT  
+**Author**: Bob Ayad

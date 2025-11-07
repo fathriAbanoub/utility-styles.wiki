@@ -1,554 +1,201 @@
-# Components
+# Components Reference
 
-Bob Styles includes pre-built, customizable components to speed up your development.
-
-## Table of Contents
-
-- [Header Components](#header-components)
-- [Customization](#customization)
-- [Building Your Own](#building-your-own)
+Bob Styles includes a comprehensive component system with pre-built UI elements and advanced component architecture.
 
 ## Header Components
 
-### `.head` - Base Header
-
-The main header container with default styling.
-
-**Features**:
-
-- Flexbox layout
-- Right-aligned content
-- 40px padding
-- Bottom border separator
-
-**CSS Properties**:
-
-```css
-.head {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: 40px;
-  border-bottom: 1px solid #f3f3f3;
-}
-```
-
-**Basic Usage**:
-
-```html
-<header class="head">
-  <div>Header content</div>
-</header>
-```
-
-### `.headerleft` - Left Section
-
-Container for left-aligned header content (logo, title, navigation).
-
-**Features**:
-
-- Flexbox with centered alignment
-- 20px gap between children
-- Grows to fill available space
-
-**CSS Properties**:
-
-```css
-.headerleft {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-grow: 1;
-}
-```
-
-**Usage**:
-
+### Basic Header
 ```html
 <header class="head">
   <div class="headerleft">
-    <img src="logo.png" alt="Logo" />
-    <h1>My App</h1>
+    <h1 class="font-heading">Site Title</h1>
+    <p class="font-body">Tagline</p>
   </div>
-</header>
-```
-
-### `.headertext` - Text Container
-
-Specialized container for header title and subtitle.
-
-**Features**:
-
-- Styled h3 heading (24px, font-weight 500)
-- Styled p description (14px, gray color)
-- Zero margins for clean stacking
-
-**CSS Properties**:
-
-```css
-.headertext h3 {
-  margin: 0;
-  font-weight: 500;
-  font-size: 24px;
-}
-
-.headertext p {
-  margin: 0;
-  font-size: 14px;
-  color: #9c9c9c;
-}
-```
-
-**Usage**:
-
-```html
-<div class="headertext">
-  <h3>Dashboard</h3>
-  <p>Manage your account</p>
-</div>
-```
-
-### `.headerright` - Right Section
-
-Container for right-aligned header content (user menu, actions, notifications).
-
-**Features**:
-
-- Flexbox with centered alignment
-- 20px gap between items
-- List-style removed for clean appearance
-- Cursor pointer on items
-
-**CSS Properties**:
-
-```css
-.headerright {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  list-style: none;
-  margin: 0;
-}
-
-.headerright li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  position: relative;
-}
-```
-
-**Usage**:
-
-```html
-<ul class="headerright">
-  <li>
-    <span>Profile</span>
-  </li>
-  <li>
-    <span>Settings</span>
-  </li>
-</ul>
-```
-
-## Complete Header Examples
-
-### Example 1: Simple Application Header
-
-```html
-<header class="head ui-font">
-  <div class="headerleft">
-    <div class="headertext">
-      <h3>My Application</h3>
-      <p>Welcome back, User</p>
-    </div>
-  </div>
-
   <ul class="headerright">
-    <li>
-      <span>Notifications</span>
-    </li>
-    <li>
-      <span>Profile</span>
-    </li>
-  </ul>
-</header>
-```
-
-**Result**: A header with left-aligned title/subtitle and right-aligned navigation items.
-
-### Example 2: E-commerce Header
-
-```html
-<header class="head ecommerce-font">
-  <div class="headerleft">
-    <img src="logo.png" alt="Store Logo" style="height: 40px;" />
-    <div class="headertext">
-      <h3 class="font-heading">Premium Store</h3>
-      <p>Quality products since 2020</p>
-    </div>
-  </div>
-
-  <ul class="headerright">
-    <li>
-      <span>🔍 Search</span>
-    </li>
-    <li>
-      <span>❤️ Wishlist (3)</span>
-    </li>
-    <li>
-      <span>🛒 Cart (2)</span>
-    </li>
-    <li>
-      <span>👤 Account</span>
-    </li>
-  </ul>
-</header>
-```
-
-### Example 3: Dashboard Header with Actions
-
-```html
-<header class="head ui-font">
-  <div class="headerleft">
-    <button class="rounded-md p-2">☰</button>
-    <div class="headertext">
-      <h3>Analytics Dashboard</h3>
-      <p>Real-time insights</p>
-    </div>
-  </div>
-
-  <ul class="headerright">
-    <li>
-      <input
-        type="search"
-        placeholder="Search..."
-        class="rounded p-2"
-        style="border: 1px solid #ddd;"
-      />
-    </li>
-    <li>
-      <button class="rounded-md p-2 shadow">
-        <span>Export Data</span>
-      </button>
-    </li>
-    <li>
-      <img
-        src="avatar.jpg"
-        alt="User"
-        class="rounded-full"
-        style="width: 40px; height: 40px;"
-      />
-      <span>John Doe</span>
-    </li>
-  </ul>
-</header>
-```
-
-### Example 4: Blog Header
-
-```html
-<header class="head blog-font">
-  <div class="headerleft">
-    <div class="headertext">
-      <h3 class="blog-primary-Bold">Tech Blog</h3>
-      <p>Insights and tutorials</p>
-    </div>
-    <nav class="flex gap-4">
-      <a href="#" class="font-semibold">Articles</a>
-      <a href="#" class="font-semibold">About</a>
-      <a href="#" class="font-semibold">Contact</a>
-    </nav>
-  </div>
-
-  <ul class="headerright">
-    <li>
-      <button class="rounded-md p-2 font-button">Subscribe</button>
-    </li>
-  </ul>
-</header>
-```
-
-### Example 5: Full-Width Header with Centered Content
-
-```html
-<header class="head" style="justify-content: space-between;">
-  <div class="headerleft" style="flex-grow: 0;">
-    <img src="logo.png" alt="Logo" style="height: 32px;" />
-  </div>
-
-  <div class="headertext text-center" style="flex-grow: 1;">
-    <h3>Centered Title</h3>
-    <p>Tagline here</p>
-  </div>
-
-  <ul class="headerright" style="flex-grow: 0;">
     <li><span>Login</span></li>
-    <li><span>Sign Up</span></li>
+    <li><span>Cart</span></li>
   </ul>
 </header>
 ```
 
-## Customization
-
-### Modifying Padding
-
+### Navigation Header
 ```html
-<!-- Increase padding -->
-<header class="head p-6">
-  <!-- content -->
-</header>
-
-<!-- Reduce padding -->
-<header class="head p-2">
-  <!-- content -->
-</header>
-```
-
-### Changing Border
-
-```html
-<!-- Thicker border -->
-<header class="head" style="border-bottom: 2px solid #000;">
-  <!-- content -->
-</header>
-
-<!-- No border -->
-<header class="head" style="border-bottom: none;">
-  <!-- content -->
-</header>
-
-<!-- Colored border -->
-<header class="head" style="border-bottom: 1px solid #007bff;">
-  <!-- content -->
-</header>
-```
-
-### Adjusting Alignment
-
-```html
-<!-- Center everything -->
-<header class="head" style="justify-content: center;">
-  <div class="headertext text-center">
-    <h3>Centered Header</h3>
-  </div>
-</header>
-
-<!-- Space between sections -->
-<header class="head" style="justify-content: space-between;">
-  <div class="headerleft">Left</div>
-  <div class="headerright">Right</div>
-</header>
-```
-
-### Custom Gaps
-
-```html
-<!-- Larger gaps in headerright -->
-<ul class="headerright" style="gap: 40px;">
-  <li>Item 1</li>
-  <li>Item 2</li>
-</ul>
-
-<!-- Smaller gaps in headerleft -->
-<div class="headerleft" style="gap: 10px;">
-  <span>Item 1</span>
-  <span>Item 2</span>
-</div>
-```
-
-### Sticky Header
-
-```html
-<header class="head sticky top-0 z-50" style="background: white;">
-  <!-- content -->
-</header>
-```
-
-### Responsive Header
-
-```html
-<header class="head">
-  <div class="headerleft">
-    <div class="headertext">
-      <h3>My App</h3>
-      <p class="sm:hidden">Hidden on mobile</p>
-    </div>
-  </div>
-
-  <ul class="headerright">
-    <li class="lg:hidden">
-      <span>☰ Menu</span>
-    </li>
-    <li class="hidden lg:block">
-      <span>Full Navigation</span>
-    </li>
+<nav class="flex items-center justify-between p-4">
+  <div class="font-heading text-xl">Brand</div>
+  <ul class="flex gap-4">
+    <li><a href="#" class="font-body">Home</a></li>
+    <li><a href="#" class="font-body">About</a></li>
+    <li><a href="#" class="font-body">Contact</a></li>
   </ul>
-</header>
+</nav>
 ```
 
-## Building Your Own Components
+## Component System Architecture
 
-### Creating a Custom Component
+### CSS Custom Properties Integration
+Bob Styles automatically generates CSS custom properties for consistent theming:
 
-You can build on Bob Styles' foundation:
-
-```html
-<!-- Custom card component -->
-<div class="flex flex-col p-4 rounded-lg shadow-md ui-font">
-  <h3 class="font-heading text-xl">Card Title</h3>
-  <p class="font-body text-sm">Card description</p>
-  <button class="font-button p-2 rounded">Action</button>
-</div>
+```css
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
 ```
 
-### Combining Classes
+## Button Components
 
+### Primary Button
 ```html
-<!-- Custom button component -->
-<button
-  class="
-  ui-primary-font 
-  font-button 
-  flex items-center gap-2 
-  p-3 
-  rounded-lg 
-  shadow 
-  transition
-"
->
-  <span>💾</span>
-  <span>Save Changes</span>
+<button class="font-button rounded shadow transition p-3 cursor-pointer">
+  Primary Action
 </button>
 ```
 
-### Using SCSS to Extend
-
-If you're using the SCSS source:
-
-```scss
-// my-components.scss
-@use "bob-styles/src/components" as *;
-
-.my-custom-header {
-  @extend .head;
-  background: linear-gradient(to right, #667eea 0%, #764ba2 100%);
-  color: white;
-
-  .headertext h3 {
-    color: white;
-  }
-}
+### Secondary Button
+```html
+<button class="font-body rounded transition p-3 cursor-pointer opacity-75">
+  Secondary Action
+</button>
 ```
 
-## Styling Tips
+## Card Components
 
-### Adding Icons
-
+### Basic Card
 ```html
-<ul class="headerright">
-  <li>
-    <!-- Using emoji -->
-    <span>🔔</span>
-    <span>Notifications</span>
-  </li>
-  <li>
-    <!-- Using Font Awesome (if loaded) -->
-    <i class="fas fa-user"></i>
-    <span>Profile</span>
-  </li>
-</ul>
+<div class="rounded-lg shadow-md p-4 transition">
+  <h3 class="font-heading text-xl">Card Title</h3>
+  <p class="font-body text-base opacity-75">Card description text</p>
+  <button class="font-button rounded shadow transition p-2">Action</button>
+</div>
 ```
 
-### Adding Badges
-
+### Product Card
 ```html
-<ul class="headerright">
-  <li style="position: relative;">
-    <span>🛒 Cart</span>
-    <span
-      style="
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: red;
-      color: white;
-      border-radius: 50%;
-      padding: 2px 6px;
-      font-size: 10px;
-    "
-      >3</span
-    >
-  </li>
-</ul>
-```
-
-### Hover Effects
-
-```html
-<ul class="headerright">
-  <li
-    class="transition"
-    style="border-radius: 8px; padding: 8px;"
-    onmouseover="this.style.background='#f0f0f0'"
-    onmouseout="this.style.background='transparent'"
-  >
-    <span>Profile</span>
-  </li>
-</ul>
-```
-
-## Accessibility
-
-### Semantic HTML
-
-```html
-<!-- ✅ Good: Semantic elements -->
-<header class="head">
-  <nav class="headerleft">
-    <h1 class="headertext">
-      <span>My App</span>
-    </h1>
-  </nav>
-</header>
-
-<!-- ❌ Bad: Divs everywhere -->
-<div class="head">
-  <div class="headerleft">
-    <div class="headertext">My App</div>
+<div class="rounded-lg shadow-md overflow-hidden transition">
+  <img src="product.jpg" alt="Product" class="w-full h-auto">
+  <div class="p-4">
+    <h3 class="font-heading text-lg">Product Name</h3>
+    <p class="font-price text-xl">$99.99</p>
+    <button class="font-button rounded shadow transition p-3 w-full">
+      Add to Cart
+    </button>
   </div>
 </div>
 ```
 
-### ARIA Labels
+## Layout Components
 
+### Container
 ```html
-<header class="head" role="banner" aria-label="Main navigation">
-  <nav class="headerleft" aria-label="Primary">
-    <!-- content -->
-  </nav>
-
-  <ul class="headerright" aria-label="User menu">
-    <li><button aria-label="Notifications">🔔</button></li>
-    <li><button aria-label="User profile">👤</button></li>
-  </ul>
-</header>
+<div class="w-full p-4">
+  <div class="max-w-6xl mx-auto">
+    <!-- Content -->
+  </div>
+</div>
 ```
 
-### Keyboard Navigation
-
+### Flex Layout
 ```html
-<ul class="headerright">
-  <li tabindex="0" onkeypress="if(event.key==='Enter') this.click()">
-    <span>Profile</span>
-  </li>
-</ul>
+<div class="flex flex-col md:flex gap-4 p-4">
+  <div class="flex-1 rounded shadow p-4">Main Content</div>
+  <div class="w-full md:w-64 rounded shadow p-4">Sidebar</div>
+</div>
 ```
 
-## Next Steps
+## Form Components
 
-- [Learn Utility Classes](Utility-Classes)
-- [View Complete Examples](Examples)
-- [Read Font System](Font-System)
-  ← [Font-System](Font-System)[Utility-Classes](Utility-Classes) →
+### Input Field
+```html
+<div class="flex flex-col gap-2">
+  <label class="font-medium text-sm">Email</label>
+  <input type="email" class="rounded p-3 border transition">
+</div>
+```
+
+### Form Group
+```html
+<form class="flex flex-col gap-4 p-4">
+  <div class="flex flex-col gap-2">
+    <label class="font-medium">Name</label>
+    <input type="text" class="rounded p-3 border">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label class="font-medium">Message</label>
+    <textarea class="rounded p-3 border" rows="4"></textarea>
+  </div>
+  <button class="font-button rounded shadow transition p-3">Submit</button>
+</form>
+```
+
+## Advanced Components
+
+### Modal
+```html
+<div class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-50">
+  <div class="absolute top-0 left-0 w-full h-full bg-black opacity-50"></div>
+  <div class="relative rounded-lg shadow-lg p-6 bg-white">
+    <h2 class="font-heading text-xl">Modal Title</h2>
+    <p class="font-body">Modal content</p>
+    <button class="font-button rounded shadow transition p-2">Close</button>
+  </div>
+</div>
+```
+
+### Dropdown
+```html
+<div class="relative">
+  <button class="font-button rounded shadow transition p-3">Menu</button>
+  <div class="absolute top-full left-0 rounded shadow-lg bg-white hidden">
+    <a href="#" class="block p-3 font-body">Option 1</a>
+    <a href="#" class="block p-3 font-body">Option 2</a>
+    <a href="#" class="block p-3 font-body">Option 3</a>
+  </div>
+</div>
+```
+
+## Component Customization
+
+### Using CSS Custom Properties
+```css
+.custom-button {
+  --button-bg: #3b82f6;
+  --button-text: white;
+  --button-radius: var(--radius-lg);
+  
+  background: var(--button-bg);
+  color: var(--button-text);
+  border-radius: var(--button-radius);
+}
+```
+
+### Extending Components
+```scss
+.enhanced-card {
+  @extend .rounded-lg;
+  @extend .shadow-md;
+  @extend .p-4;
+  @extend .transition;
+  
+  border: 1px solid #e5e7eb;
+  
+  &:hover {
+    @extend .shadow-lg;
+  }
+}
+```

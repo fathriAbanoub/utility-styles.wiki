@@ -1,537 +1,207 @@
 # API Reference
 
-JavaScript API documentation for Bob Styles font detection system.
+Complete API reference for Bob Styles classes, variables, and functions.
 
-## Table of Contents
+## CSS Custom Properties
 
-- [Overview](#overview)
-- [Font Detection API](#font-detection-api)
-- [Events](#events)
-- [CSS Variables](#css-variables)
-- [Classes](#classes)
-
-## Overview
-
-Bob Styles includes a JavaScript font detection system that automatically:
-
-- Detects if Google Fonts loaded successfully
-- Sets CSS variables for loaded fonts
-- Adds classes to the document root
-- Provides a JavaScript API for manual control
-
-## Font Detection API
-
-### `window.fontDetection`
-
-The global font detection object available after loading `font-detection.js`.
-
-#### Methods
-
-##### `isFontLoaded(fontFamily)`
-
-Check if a specific font family has loaded.
-
-**Parameters:**
-
-- `fontFamily` (string): The font family name to check
-
-**Returns:** `boolean` - true if font is loaded, false otherwise
-
-**Example:**
-
-```javascript
-// Check if Inter font loaded
-const interLoaded = window.fontDetection.isFontLoaded("Inter");
-console.log(`Inter loaded: ${interLoaded}`);
-
-// Check multiple fonts
-const fonts = ["Inter", "Montserrat", "Merriweather", "Fira Code"];
-fonts.forEach((font) => {
-  console.log(`${font}: ${window.fontDetection.isFontLoaded(font)}`);
-});
+### Spacing Variables
+```css
+--space-1: 0.25rem;    /* 4px */
+--space-2: 0.5rem;     /* 8px */
+--space-3: 0.75rem;    /* 12px */
+--space-4: 1rem;       /* 16px */
+--space-6: 1.5rem;     /* 24px */
 ```
 
-##### `getLoadedFonts()`
+### Typography Variables
+```css
+--font-size-sm: 0.875rem;
+--font-size-base: 1rem;
+--font-size-lg: 1.125rem;
+--font-size-xl: 1.25rem;
+--font-size-2xl: 1.5rem;
+--font-size-3xl: 1.875rem;
 
-Get all loaded fonts grouped by category.
-
-**Returns:** `object` - Object with categories as keys and arrays of loaded fonts as values
-
-**Example:**
-
-```javascript
-const loadedFonts = window.fontDetection.getLoadedFonts();
-console.log(loadedFonts);
-// Output:
-// {
-//   ui: ['Inter', 'Roboto'],
-//   ecommerce: ['Montserrat'],
-//   blog: ['Merriweather', 'Lora'],
-//   code: ['Fira Code']
-// }
+--font-weight-light: 300;
+--font-weight-normal: 400;
+--font-weight-medium: 500;
+--font-weight-semibold: 600;
+--font-weight-bold: 700;
 ```
 
-##### `detectAllFonts()`
+### Border & Shadow Variables
+```css
+--radius-base: 0.25rem;
+--radius-md: 0.375rem;
+--radius-lg: 0.5rem;
+--radius-full: 9999px;
 
-Manually trigger font detection for all categories.
+--shadow-base: 0 1px 3px rgba(0,0,0,0.12);
+--shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+--shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
 
-**Returns:** `void`
-
-**Example:**
-
-```javascript
-// Recheck all fonts
-window.fontDetection.detectAllFonts();
+--transition-fast: 150ms;
 ```
 
-##### `detectCategory(category)`
+## Utility Classes
 
-Manually trigger font detection for a specific category.
+### Layout Classes
+- `.flex` - display: flex
+- `.flex-col` - flex-direction: column
+- `.flex-center` - flex + center alignment
+- `.items-center` - align-items: center
+- `.justify-center` - justify-content: center
+- `.justify-between` - justify-content: space-between
 
-**Parameters:**
+### Spacing Classes
+- `.p-{1-6}` - padding utilities
+- `.m-{1-6}` - margin utilities
+- `.gap-{1-6}` - gap utilities
 
-- `category` (string): Category name ('ui', 'ecommerce', 'blog', or 'code')
+### Typography Classes
+- `.text-{sm,base,lg,xl,2xl,3xl}` - font sizes
+- `.font-{light,normal,medium,semibold,bold}` - font weights
+- `.font-{inter,poppins,montserrat,open-sans}` - font families
 
-**Returns:** `void`
+### Positioning Classes
+- `.relative` - position: relative
+- `.absolute` - position: absolute
+- `.sticky` - position: sticky
+- `.top-0`, `.bottom-0`, `.left-0`, `.right-0` - positioning
+- `.z-{10,20,30,40,50}` - z-index values
 
-**Example:**
+### Sizing Classes
+- `.w-full`, `.h-full` - full width/height
+- `.w-auto`, `.h-auto` - auto width/height
 
+### Interaction Classes
+- `.cursor-pointer` - pointer cursor
+- `.cursor-default` - default cursor
+- `.select-none` - disable text selection
+- `.pointer-events-none` - disable pointer events
+
+### Opacity Classes
+- `.opacity-{0,50,75,100}` - opacity values
+
+### Overflow Classes
+- `.overflow-hidden` - hide overflow
+- `.overflow-auto` - auto overflow
+- `.overflow-scroll` - scroll overflow
+
+## Component Classes
+
+### E-commerce Typography
+- `.font-heading` - Inter 600, line-height 1.2
+- `.font-subheading` - Inter 500, line-height 1.3
+- `.font-body` - Inter 400, line-height 1.5
+- `.font-price` - Inter 700, line-height 1.2
+- `.font-button` - Inter 600, uppercase, letter-spaced
+
+### Header Components
+- `.head` - header container
+- `.headerleft` - left header section
+- `.headerright` - right header section
+
+### Style Variants
+- `.font-elegant` - Montserrat-based styling
+- `.font-friendly` - Poppins-based styling
+- `.font-readable` - Open Sans-based styling
+
+## Responsive Classes
+
+### Breakpoints
+- **sm**: max-width: 640px
+- **md**: 641px - 768px
+- **lg**: min-width: 769px
+- **xl**: min-width: 1024px
+
+### Responsive Utilities
+- `.sm:hidden`, `.md:hidden`, `.lg:hidden`, `.xl:hidden`
+- `.sm:block`, `.md:block`, `.lg:block`, `.xl:block`
+- `.sm:flex`, `.md:flex`, `.lg:flex`, `.xl:flex`
+
+## JavaScript API
+
+### Font Detection
 ```javascript
-// Recheck only UI fonts
-window.fontDetection.detectCategory("ui");
-
-// Recheck e-commerce fonts
-window.fontDetection.detectCategory("ecommerce");
-```
-
-## Events
-
-### `fontsloaded`
-
-Bob Styles fires **two complementary types of events**:
-
-- `fontloaded` → Fires each time an individual font successfully loads
-- `fontsloaded` → Fires once all categories have been checked (aggregate result)
-
-This means you can react to single-font events or wait for the full batch to finish.
-
-**Event Detail:**
-
-```javascript
-{
-  ui: boolean,        // True if UI fonts loaded
-  ecommerce: boolean, // True if e-commerce fonts loaded
-  blog: boolean,      // True if blog fonts loaded
-  code: boolean       // True if code fonts loaded
-}
-```
-
-**Example:**
-
-```javascript
-window.addEventListener("fontsloaded", (event) => {
-  console.log("Font loading complete:", event.detail);
-
-  if (event.detail.ui) {
-    console.log("UI fonts ready!");
+// Font detection functions (included in font-detection.js)
+window.BobStyles = {
+  detectFont: function(fontFamily) {
+    // Detects if font is loaded
+  },
+  loadFallback: function(element) {
+    // Applies fallback fonts
   }
-
-  if (event.detail.ecommerce) {
-    console.log("E-commerce fonts ready!");
-  }
-});
-```
-
-### `fontloaded`
-
-Fired when an individual font loads successfully.
-
-**Event Detail:**
-
-```javascript
-{
-  category: string,  // Category name
-  fontKey: string,   // Font key (primary/secondary/tertiary)
-  fontName: string   // Font family name
-}
-```
-
-**Example:**
-
-```javascript
-window.addEventListener("fontloaded", (event) => {
-  const { category, fontKey, fontName } = event.detail;
-  console.log(`${fontName} loaded for ${category} (${fontKey})`);
-});
-```
-
-## CSS Variables
-
-Bob Styles sets CSS custom properties for font loading states **after automatic detection runs once the DOM is ready**.  
-⚠️ Note: These variables are initialized lazily — they may not exist or may still be `0` until `detectAllFonts()` completes.  
-You can safely read them after the `fontsloaded` event fires.
-
-### Format
-
-```css
---{category}-{fontKey}-loaded: 0 | 1
-```
-
-- `0` = Font not loaded
-- `1` = Font loaded successfully
-
-### Available Variables
-
-#### UI Category
-
-```css
---ui-primary-loaded: 0; /* Inter */
---ui-secondary-loaded: 0; /* Roboto */
---ui-tertiary-loaded: 0; /* Poppins */
-```
-
-#### E-commerce Category
-
-```css
---ecommerce-primary-loaded: 0; /* Montserrat */
---ecommerce-secondary-loaded: 0; /* Lato */
---ecommerce-tertiary-loaded: 0; /* Nunito */
-```
-
-#### Blog Category
-
-```css
---blog-primary-loaded: 0; /* Merriweather */
---blog-secondary-loaded: 0; /* Lora */
---blog-tertiary-loaded: 0; /* Crimson Text */
-```
-
-#### Code Category
-
-```css
---code-primary-loaded: 0; /* Fira Code */
---code-secondary-loaded: 0; /* JetBrains Mono */
---code-tertiary-loaded: 0; /* Source Code Pro */
-```
-
-### Reading CSS Variables
-
-**JavaScript:**
-
-```javascript
-const rootStyles = getComputedStyle(document.documentElement);
-const uiPrimaryLoaded = rootStyles.getPropertyValue("--ui-primary-loaded");
-
-if (uiPrimaryLoaded === "1") {
-  console.log("UI primary font (Inter) is loaded");
-} else {
-  console.log("UI primary font is not loaded, using fallback");
-}
-```
-
-**CSS:**
-
-```css
-/* Use CSS variable in calculations */
-.conditional-style {
-  opacity: calc(var(--ui-primary-loaded) * 1);
-}
-
-/* This element will be invisible if font not loaded */
-```
-
-## Classes
-
-Bob Styles dynamically adds classes to `document.documentElement` **only after each font is successfully detected as loaded**.  
-These classes are not present at initial page load — they appear in real time once detection confirms the font is ready.
-
-### Format
-
-```
-{category}-{fontKey}-loaded
-```
-
-### Available Classes
-
-#### UI Category
-
-- `.ui-primary-loaded` - Inter loaded
-- `.ui-secondary-loaded` - Roboto loaded
-- `.ui-tertiary-loaded` - Poppins loaded
-
-#### E-commerce Category
-
-- `.ecommerce-primary-loaded` - Montserrat loaded
-- `.ecommerce-secondary-loaded` - Lato loaded
-- `.ecommerce-tertiary-loaded` - Nunito loaded
-
-#### Blog Category
-
-- `.blog-primary-loaded` - Merriweather loaded
-- `.blog-secondary-loaded` - Lora loaded
-- `.blog-tertiary-loaded` - Crimson Text loaded
-
-#### Code Category
-
-- `.code-primary-loaded` - Fira Code loaded
-- `.code-secondary-loaded` - JetBrains Mono loaded
-- `.code-tertiary-loaded` - Source Code Pro loaded
-
-### Checking Classes
-
-**JavaScript:**
-
-```javascript
-// Check if UI primary font loaded
-if (document.documentElement.classList.contains("ui-primary-loaded")) {
-  console.log("Inter font is loaded");
-}
-
-// Check multiple fonts
-const fontsLoaded = {
-  inter: document.documentElement.classList.contains("ui-primary-loaded"),
-  montserrat: document.documentElement.classList.contains(
-    "ecommerce-primary-loaded"
-  ),
-  merriweather: document.documentElement.classList.contains(
-    "blog-primary-loaded"
-  ),
-  firaCode: document.documentElement.classList.contains("code-primary-loaded"),
 };
-
-console.log("Fonts loaded:", fontsLoaded);
 ```
 
-**CSS:**
+## SCSS Variables
 
+### Default Values
+```scss
+// Spacing scale
+$space-1: 0.25rem !default;
+$space-2: 0.5rem !default;
+$space-3: 0.75rem !default;
+$space-4: 1rem !default;
+$space-6: 1.5rem !default;
+
+// Typography scale
+$font-size-sm: 0.875rem !default;
+$font-size-base: 1rem !default;
+$font-size-lg: 1.125rem !default;
+$font-size-xl: 1.25rem !default;
+$font-size-2xl: 1.5rem !default;
+$font-size-3xl: 1.875rem !default;
+```
+
+## Build Configuration
+
+### Package.json Scripts
+```json
+{
+  "build": "npm run build:scss && npm run build:js && npm run optimize",
+  "build:scss": "sass src/index.scss dist/index.css --style compressed --source-map",
+  "build:js": "mkdir -p dist/js && cp src/js/*.js dist/js/",
+  "optimize": "node build-optimizer.js",
+  "dev": "sass --watch src/index.scss dist/index.css --source-map"
+}
+```
+
+### File Structure
+```
+src/
+├── index.scss                    # Main entry point
+├── variables.scss                # CSS variables
+├── css-variables-automation.scss # Variable automation
+├── fonts.scss                    # Font imports
+├── components.scss               # Component imports
+├── fluid-typography.scss         # Fluid typography
+├── component-system.scss         # Component system
+└── js/
+    └── font-detection.js        # Font detection script
+```
+
+## Usage Examples
+
+### Basic Implementation
+```scss
+@import "bob-styles/src/index.scss";
+```
+
+### Custom Variables
 ```css
-/* Style based on font loading */
-.ui-primary-loaded .my-element {
-  /* Styles when Inter is loaded */
-  font-feature-settings: "liga" 1;
-}
-
-/* Fallback styles when font not loaded */
-.my-element {
-  font-feature-settings: none;
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #64748b;
 }
 ```
 
-## Practical Examples
-
-### Loading Indicator
-
-Show a loading indicator until fonts are ready:
-
-```html
-<div id="loading" class="flex-center" style="height: 100vh;">
-  <p>Loading fonts...</p>
-</div>
-
-<div id="content" class="hidden">
-  <!-- Your content here -->
-</div>
-
-<script>
-  window.addEventListener("fontsloaded", (event) => {
-    // Hide loading, show content
-    document.getElementById("loading").classList.add("hidden");
-    document.getElementById("content").classList.remove("hidden");
-  });
-</script>
-```
-
-### Conditional Rendering
-
-Render different content based on font availability:
-
-```javascript
-window.addEventListener("fontsloaded", (event) => {
-  const container = document.getElementById("typography-demo");
-
-  if (event.detail.ui) {
-    container.innerHTML = `
-      <h1 class="ui-primary-font">Premium Typography</h1>
-      <p class="ui-secondary-font">With custom fonts loaded</p>
-    `;
-  } else {
-    container.innerHTML = `
-      <h1>Basic Typography</h1>
-      <p>Using system fonts</p>
-    `;
-  }
-});
-```
-
-### Font Switching
-
-Switch fonts dynamically based on availability:
-
-```javascript
-function applyBestFont(element, category = "ui") {
-  const fonts = {
-    ui: ["Inter", "Roboto", "Poppins"],
-    ecommerce: ["Montserrat", "Lato", "Nunito"],
-    blog: ["Merriweather", "Lora", "Crimson Text"],
-    code: ["Fira Code", "JetBrains Mono", "Source Code Pro"],
-  };
-
-  const categoryFonts = fonts[category];
-
-  for (const font of categoryFonts) {
-    if (window.fontDetection.isFontLoaded(font)) {
-      element.style.fontFamily = `'${font}', sans-serif`;
-      console.log(`Applied ${font} to element`);
-      return;
-    }
-  }
-
-  console.log("No custom fonts available, using system default");
-}
-
-// Usage
-const heading = document.querySelector("h1");
-applyBestFont(heading, "ui");
-```
-
-### Performance Monitoring
-
-Track font loading performance using browser timing APIs.  
-Keep in mind that detection relies on rendering measurements,  
-so load time values may vary slightly across browsers and devices.
-
-```javascript
-const fontLoadStart = performance.now();
-
-window.addEventListener("fontsloaded", (event) => {
-  const loadTime = performance.now() - fontLoadStart;
-
-  console.log(`Fonts loaded in ${loadTime.toFixed(2)}ms`);
-  console.log("Loading status:", event.detail);
-
-  // Send analytics
-  if (window.gtag) {
-    gtag("event", "font_load", {
-      load_time: loadTime,
-      ui_loaded: event.detail.ui,
-      ecommerce_loaded: event.detail.ecommerce,
-    });
-  }
-});
-```
-
-### Graceful Degradation
-
-Provide fallback content when fonts fail:
-
-```javascript
-// Wait for fonts with timeout
-const fontTimeout = setTimeout(() => {
-  console.warn("Font loading timeout - using fallbacks");
-  document.body.classList.add("use-fallback-fonts");
-}, 3000);
-
-window.addEventListener("fontsloaded", (event) => {
-  clearTimeout(fontTimeout);
-
-  const allLoaded = Object.values(event.detail).every((loaded) => loaded);
-
-  if (!allLoaded) {
-    console.warn("Some fonts failed to load");
-    document.body.classList.add("partial-font-load");
-  }
-});
-```
-
-### Dynamic Font Testing
-
-Test if specific fonts are available before using:
-
-```javascript
-function useFontIfAvailable(element, fontName, fallback = "sans-serif") {
-  if (window.fontDetection && window.fontDetection.isFontLoaded(fontName)) {
-    element.style.fontFamily = `'${fontName}', ${fallback}`;
-    return true;
-  } else {
-    element.style.fontFamily = fallback;
-    return false;
-  }
-}
-
-// Usage
-const title = document.querySelector(".title");
-const interAvailable = useFontIfAvailable(title, "Inter", "system-ui");
-
-if (interAvailable) {
-  console.log("Using Inter font");
-} else {
-  console.log("Inter not available, using system font");
+### Component Extension
+```scss
+.custom-card {
+  @extend .rounded-lg;
+  @extend .shadow-md;
+  @extend .p-4;
 }
 ```
-
-## TypeScript Support
-
-While Bob Styles doesn't include built-in TypeScript definitions, you can create your own:
-
-```typescript
-// bob-styles.d.ts
-interface FontLoadedEvent extends CustomEvent {
-  detail: {
-    category: "ui" | "ecommerce" | "blog" | "code";
-    fontKey: "primary" | "secondary" | "tertiary";
-    fontName: string;
-  };
-}
-
-interface FontsLoadedEvent extends CustomEvent {
-  detail: {
-    ui: boolean;
-    ecommerce: boolean;
-    blog: boolean;
-    code: boolean;
-  };
-}
-
-interface FontDetection {
-  isFontLoaded(fontFamily: string): boolean;
-  getLoadedFonts(): {
-    ui: string[];
-    ecommerce: string[];
-    blog: string[];
-    code: string[];
-  };
-  detectAllFonts(): void;
-  detectCategory(category: "ui" | "ecommerce" | "blog" | "code"): void;
-}
-
-interface Window {
-  fontDetection: FontDetection;
-}
-
-// Usage
-declare global {
-  interface WindowEventMap {
-    fontloaded: FontLoadedEvent;
-    fontsloaded: FontsLoadedEvent;
-  }
-}
-```
-
-## Browser Compatibility
-
-Font detection works in all modern browsers:
-
-- ✅ Chrome 60+
-- ✅ Firefox 55+
-- ✅ Safari 11+
-- ✅ Edge 79+
-- ✅ Opera 47+
-
-**Note:** Internet Explorer is not supported.
-
-## Next Steps
-
-- [View Advanced Usage](Advanced-Usage)
-- [Learn Font System](Font-System)
-- [Check Troubleshooting](Troubleshooting)
-  ← [Utility-Classes](Utility-Classes)[Advanced-Usage](Advanced-Usage) →
